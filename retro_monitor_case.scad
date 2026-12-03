@@ -80,6 +80,12 @@ ctrl_z0 = 10.0; // [0.0:1.0:70.0]
 // Right controls + AUX cutout end, from the bottom edge (mm)
 ctrl_z1 = 62.0; // [20.0:1.0:71.0]
 
+// Right controls cutout width, finger access to OSD buttons (mm)
+ctrl_d = 11.0; // [6.0:0.5:12.0]
+
+// Right controls outer funnel width at the side face, fingertip entry (mm)
+ctrl_flare = 14.0; // [8.0:0.5:20.0]
+
 /* [Bezel] */
 
 // Side border width (mm)
@@ -370,8 +376,11 @@ module bezel() {
 		for (x = [40, mon_w-40]) translate([x, -ft, Z0]) rotate([tilt,0,0])
 			translate([0, foot_feet_t(), -0.01]) cylinder(d=foot_d+tol, h=foot_depth+0.01);
 		// right side: one rounded cutout for AUX + OSD/power buttons
-		hull() for (z = [ctrl_z0+4, ctrl_z1-4]) translate([mon_w+tol-1, ci_low/2, z])
-			rotate([0,90,0]) cylinder(d=8, h=X1-mon_w+2);
+		hull() for (z = [ctrl_z0+ctrl_d/2, ctrl_z1-ctrl_d/2]) translate([mon_w+tol-1, ci_low/2, z])
+			rotate([0,90,0]) cylinder(d=ctrl_d, h=X1-mon_w+2);
+		// funnel from the monitor edge to the outer face so a fingertip reaches the buttons
+		hull() for (z = [ctrl_z0+ctrl_d/2, ctrl_z1-ctrl_d/2]) translate([mon_w+tol+1, ci_low/2, z])
+			rotate([0,90,0]) cylinder(d1=ctrl_d, d2=ctrl_flare, h=X1-mon_w-tol-0.99);
 		// insert holes in pillars
 		for (p = pillars) translate([p[0], 0, p[1]]) {
 			ycyl(ins_d, ci(p[1])-ins_h, ci(p[1])+0.1);
