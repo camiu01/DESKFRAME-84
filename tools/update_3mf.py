@@ -50,23 +50,29 @@ def main():
 		for m in re.finditer(r'<object id="(\d+)">(.*?)</object>', ms, re.S)}
 	for oid, name in names.items():
 		obj = re.search(r'<object id="%s"[^>]*>.*?</object>' % oid, model, re.S).group(0)
-		comps = re.findall(r'p:path="([^"]+)" objectid="(\d+)"', obj)
-		path = comps[0][0].lstrip('/')
-		txt = files[path].decode()
-		old = [tuple(map(float, x)) for x in re.findall(r'<vertex x="([^"]+)" y="([^"]+)" z="([^"]+)"', txt)]
-		lo, hi = bbox(old)
-		verts, tris = load_stl(f'{STL}/{name}')
-		nlo, nhi = bbox(verts)
-		# keep the old XY centre and floor so plate placement is untouched
-		off = [(lo[0] + hi[0] - nlo[0] - nhi[0]) / 2, (lo[1] + hi[1] - nlo[1] - nhi[1]) / 2, lo[2] - nlo[2]]
-		files[path] = re.sub(r'<vertices>.*?</triangles>', lambda _: mesh_xml(verts, tris, off), txt, flags=re.S).encode()
-		if len(comps) > 1:  # logo inlay shares the bezel frame
-			ipath = comps[1][0].lstrip('/')
-			iv, it = load_stl(f'{STL}/logo_inlay.stl')
-			files[ipath] = re.sub(r'<vertices>.*?</triangles>', lambda _: mesh_xml(iv, it, off), files[ipath].decode(), flags=re.S).encode()
-		blk = re.search(r'<object id="%s">.*?</object>' % oid, ms, re.S).group(0)
-		ms = ms.replace(blk, re.sub(r'(<metadata face_count=")\d+', r'\g<1>%d' % len(tris), blk, count=1))
-		print(f'{name}: {len(tris)} faces')
+		comps = re.findall(r'<component p:path="([^"]+)" objectid="(\d+)"[^>]*?transform="([^"]+)"', obj)
+		# component order follows the part order in model_settings (bezel first, logo inlay second)
+		stls = [name, 'logo_inlay.stl'][:len(comps)]
+		off = None
+		for (path, sub, tf), stl in zip(comps, stls):
+			path = path.lstrip('/')
+			t = list(map(float, tf.split()[9:12]))
+			txt = files[path].decode()
+			sobj = re.search(r'<object id="%s"[^>]*>.*?</object>' % sub, txt, re.S).group(0)
+			verts, tris = load_stl(f'{STL}/{stl}')
+			if off is None:
+				# keep the old XY centre and floor so plate placement is untouched
+				old = [tuple(map(float, x)) for x in re.findall(r'<vertex x="([^"]+)" y="([^"]+)" z="([^"]+)"', sobj)]
+				lo, hi = bbox(old)
+				nlo, nhi = bbox(verts)
+				off = [(lo[0] + hi[0] - nlo[0] - nhi[0]) / 2 + t[0], (lo[1] + hi[1] - nlo[1] - nhi[1]) / 2 + t[1], lo[2] - nlo[2] + t[2]]
+			# later parts (logo inlay) share the first part's STL frame, minus their own component offset
+			loc = [off[i] - t[i] for i in range(3)]
+			files[path] = txt.replace(sobj, re.sub(r'<vertices>.*?</triangles>', lambda _: mesh_xml(verts, tris, loc), sobj, flags=re.S)).encode()
+			if stl == name:
+				blk = re.search(r'<object id="%s">.*?</object>' % oid, ms, re.S).group(0)
+				ms = ms.replace(blk, re.sub(r'(<metadata face_count=")\d+', r'\g<1>%d' % len(tris), blk, count=1))
+				print(f'{name}: {len(tris)} faces')
 	files['Metadata/model_settings.config'] = ms.encode()
 	for dst, src in AUX.items():
 		files[dst] = open(src, 'rb').read()
