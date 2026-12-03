@@ -150,4 +150,4 @@ python tools/update_3mf.py
 <a id="license--authors"></a>
 ## License
 
-Maintained by **Camiu** ([@camiu01](https://github.com/camiu01)). Distributed under the [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](LICENSE).
+Maintained by **Camiu** ([@camiu01](https://github.com/camiu01)). Distributed under the [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](LICENSE). Contributions and fit reports are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
