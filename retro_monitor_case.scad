@@ -126,6 +126,12 @@ badge_x0 = 20.0; // [5.0:1.0:60.0]
 // Badge inlay depth, 3 layers at 0.2 mm (mm)
 badge_depth = 0.6; // [0.4:0.2:1.2]
 
+// Show the logo mark (assets/logo_mark.svg) left of the badge text
+logo_mark = true;
+
+// Logo mark height (mm)
+logo_mark_h = 16.0; // [8.0:0.5:17.0]
+
 /* [Rubber Feet] */
 
 // Adhesive rubber foot diameter (mm)
@@ -268,7 +274,8 @@ asm_step = 99;
 $fn = 40;
 louver_x1 = mon_w - louver_x0;
 // Badge length estimate (bold sans caps, ~0.88 em per glyph) and louver start after it
-badge_len = len(badge_text) * badge_size * 0.88;
+mark_w = logo_mark ? logo_mark_h * 60 / 54.6 + 4 : 0;   // mark width + gap before the text
+badge_len = mark_w + len(badge_text) * badge_size * 0.88;
 louver_start = badge_x0 + badge_len + 10;
 split_x = mon_w / 2;
 
@@ -563,10 +570,13 @@ module channel()
 		translate([ch_boss_x, 0, ch_boss_z]) { ycyl(m3, rim-1, rim+3); csink_y(rim+2.4, 1); }
 	}
 
-// badge text, extruded along +Y from the front face plane
+// badge logo mark + text, extruded along +Y from the front face plane
 module logo_2d_extrude(h)
 	translate([badge_x0, 0, band_mid]) rotate([90,0,0]) mirror([0,0,1])
-		linear_extrude(h) text(badge_text, size=badge_size, font="Liberation Sans:style=Bold", valign="center");
+		linear_extrude(h) {
+			if (logo_mark) translate([0, -logo_mark_h/2]) resize([0, logo_mark_h], auto=true) import("assets/logo_mark.svg");
+			translate([mark_w, 0]) text(badge_text, size=badge_size, font="Liberation Sans:style=Bold", valign="center");
+		}
 
 // anti-lift discs on the front face plane: outer corner + both seam ends of the quarter's L
 module bezel_ears(i, j) {

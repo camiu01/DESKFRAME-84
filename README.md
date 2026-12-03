@@ -123,7 +123,7 @@ All dimensions live in the Customizer tabs at the top of `retro_monitor_case.sca
 * **Render & Tolerances:** fit clearance, wall thickness, insert and screw holes.
 * **Monitor - Arzopa 15.6:** panel size, step profile, bezel overlap, port zone and control cutout heights.
 * **Bezel:** borders, chamfer, louvers.
-* **Logo Badge:** text, size, position and inlay depth.
+* **Logo Badge:** logo mark (`assets/logo_mark.svg`), text, size, position and inlay depth.
 * **Rubber Feet:** foot diameter, recess depth, kickstand pad.
 * **Carry Handle:** height, depth, span.
 * **Tilt & Kickstand:** screen angle, stand angle and size.
