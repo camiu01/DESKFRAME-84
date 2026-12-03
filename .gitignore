@@ -1,0 +1,9 @@
+# Local backups and ad-hoc exports
+*_backup.3mf
+/retro_monitor_case*.stl
+# Python
+__pycache__/
+*.pyc
+# OS
+desktop.ini
+Thumbs.db

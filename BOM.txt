@@ -1,0 +1,56 @@
+DESKFRAME-84 - BILL OF MATERIALS
+================================
+
+ELECTRONICS
+-----------
+1x  Arzopa 15.6" portable monitor
+1x  Firebat F1P mini PC (+ original DC power supply)
+1x  USB-C to USB-C cable, 25-30 cm, one end 90 deg flat
+      MUST support video (DisplayPort Alt Mode), 10 Gbps or faster, 60 W+ PD
+      (USB 2.0 / 480 Mbps / charge-only cables carry NO video)
+
+HEAT-SET INSERTS
+----------------
+28x M3x6x5 (length 6 mm, OD 5 mm) - hole 4.6 mm
+      22  bezel pillars
+       4  plate (cover screws)
+       2  plate (hump tabs)
+ 3x M3x5x5 (length 5 mm, OD 5 mm) - same hole
+       1  cover (channel screw boss)
+       2  kickstand knuckle ends
+
+SCREWS - all M3 countersunk (DIN 7991 / ISO 10642)
+---------------------------------------------------
+12x M3x8    8 cover -> lower bezel pillars
+            2 plate -> cover, lower corners (from inside)
+            2 hump tabs (top + bottom) -> plate
+17x M3x12  14 cover -> upper bezel pillars
+            2 plate -> cover, upper corners (from inside)
+            1 cable channel -> cover boss (tip exits into the empty cavity)
+ 4x M3x20   plate -> PC VESA holes (M4x20 if your PC uses M4)
+            check the PC hole depth: ~5 mm of thread is engaged
+ 2x M3x6    hump -> PC side threaded holes
+ 2x M3x16   kickstand hinge (one per side, into the inserts)
+
+PRINTED PARTS (no supports, 0.2 mm layer, 4 walls, 15% gyroid)
+---------------------------------------------------------------
+4x bezel_q0..q3   PLA+ white
+4x cover_q0..q3   PLA+ grey
+1x hump           PLA+ (PETG if it runs hot)
+1x plate          PETG
+1x stand          PETG (6 mm brim)
+1x channel        any (printed with the hump)
+1x logo_inlay     PLA+ grey, inlaid in bezel_q0 (AMS colour swap, first 3 layers)
+Test parts: test_coupon (inserts, countersinks, VESA standoff), test_bezel (monitor fit + control cutout)
+Total: ~20.7 h, ~710 g filament
+
+OTHER
+-----
+4x  adhesive rubber feet, 10 mm diameter, >= 1.5 mm thick
+      2 in the bezel foot recesses, 2 on the kickstand pad
+1x  nylon zip tie 2.5 mm (DC cable strain relief under the hump)
+
+TOOLS
+-----
+Soldering iron with M3 insert tip (~200 C PLA / ~230 C PETG)
+Screwdriver / hex key for M3 countersunk screws
