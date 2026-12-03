@@ -20,7 +20,7 @@ DESKFRAME-84 is a single OpenSCAD file: Customizer parameters at the top, derive
 DESKFRAME-84/
 ├── retro_monitor_case.scad            # Customizer parameters + geometry + part selector
 ├── stl/                               # Bed-oriented exports, one file per part
-├── minipc.3mf                         # Bambu Studio project (11 named plates)
+├── minipc.3mf                         # Bambu Studio project (10 named plates)
 ├── guide/
 │   ├── make_guide.py                  # Builds the assembly guide PDF from step renders
 │   └── step*.png                      # Renders made with -D asm_step=N

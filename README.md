@@ -96,7 +96,7 @@ Pre-exported, bed-oriented parts are in `stl/`. To regenerate one, set `part` in
 | `logo_inlay` | 1 | PLA+ grey | Inlaid in `bezel_q0`, first 3 layers |
 | `test_coupon`, `test_bezel` | 1 each | Any | Quick fit tests before the full print |
 
-`minipc.3mf` holds all 11 plates with filaments assigned, plus the assembly guide, preview pictures and BOM under **Project** > **Auxiliaries**. Total ≈ 20.7 h, ≈ 710 g.
+`minipc.3mf` holds all 10 named plates with filaments assigned, plus the assembly guide, preview pictures and BOM under **Project** > **Auxiliaries**. Total ≈ 20.7 h, ≈ 710 g.
 
 ### Recommended Slicer Settings
 

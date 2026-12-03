@@ -14,7 +14,7 @@ First public pre-release. **Untested:** no complete unit printed and assembled y
 
 - Community files: CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, bug / feature / fitment issue templates.
 - Parametric OpenSCAD enclosure: retro bezel, stepped rear cover, VESA plate, rear hump, kickstand and cable channel.
-- Customizer tabs, bed-oriented STL exports and a Bambu Studio project with 11 plates.
+- Customizer tabs, bed-oriented STL exports and a Bambu Studio project with 10 named plates.
 - Assembly guide PDF, BOM and preview renders.
 
 - Anti-lift discs (mouse ears, `ears` toggle) on the bezel quarter corners and an 8 mm brim in the Bambu project.
