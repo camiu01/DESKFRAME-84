@@ -7,6 +7,7 @@
 ![OpenSCAD](https://img.shields.io/badge/OpenSCAD-A67C00?logo=openscad&logoColor=white)
 ![Bambu Studio](https://img.shields.io/badge/Bambu_Studio-00AE42?logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Status: untested](https://img.shields.io/badge/Status-untested-orange)
 
 <img src="docs/images/render_front.png" alt="OpenSCAD render of the DESKFRAME-84 front bezel with louvered lower band" height="360" />
 <img src="docs/images/render_back.png" alt="OpenSCAD render of the DESKFRAME-84 rear hump, louvers and kickstand" height="360" />
@@ -14,6 +15,9 @@
 [What it does](#what-it-does) · [Getting started](#getting-started) · [Usage](#usage) · [Configuration](#configuration) · [Limitations](#limitations) · [License](#license)
 
 </div>
+
+> [!WARNING]
+> **Untested design.** No complete unit has been printed and assembled yet. Dimensions for monitor buttons, ports and PC I/O come from photos. Print the test parts first and please report fit results through a [Fitment & Tolerance issue](../../issues/new?template=fitment---tolerance-feedback.md).
 
 A parametric, supportless 3D-printable enclosure in OpenSCAD that merges an Arzopa 15.6" portable monitor and a Firebat F1P mini PC into a single 80s-style desk monitor.
 

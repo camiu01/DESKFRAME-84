@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-03
+
+First public pre-release. **Untested:** no complete unit printed and assembled yet.
+
 ### Added
 
 - Parametric OpenSCAD enclosure: retro bezel, stepped rear cover, VESA plate, rear hump, kickstand and cable channel.
@@ -27,3 +31,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Quarter split now cuts on the seam lines instead of the origin.
 - `cover_q0` prints flat: the cable channel is a separate part.
+
+[Unreleased]: https://github.com/camiu01/DESKFRAME-84/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/camiu01/DESKFRAME-84/releases/tag/v0.1.0
