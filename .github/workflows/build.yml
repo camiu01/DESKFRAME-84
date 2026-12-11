@@ -1,0 +1,33 @@
+name: Render STL parts
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [bezel_q0, bezel_q1, bezel_q2, bezel_q3, cover_q0, cover_q1, cover_q2, cover_q3, plate, hump, stand, channel, logo_inlay, test_bezel, test_coupon]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install OpenSCAD
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq openscad
+
+      - name: Render ${{ matrix.part }}
+        run: |
+          mkdir -p stl
+          openscad -o "stl/${{ matrix.part }}.stl" -D 'part="${{ matrix.part }}"' retro_monitor_case.scad 2>&1 | tee render.log
+          test -s "stl/${{ matrix.part }}.stl"
+          if grep -qE "^(ERROR|WARNING)" render.log; then echo "OpenSCAD reported errors/warnings"; exit 1; fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stl-${{ matrix.part }}
+          path: stl/${{ matrix.part }}.stl
